@@ -1,2 +1,2 @@
 # skovery
-booking application with a native discovery feed and AI integration to increase productivity.
+A booking app with a built-in discovery feed and AI tools to streamline booking operations
