@@ -1,0 +1,47 @@
+  // Calculate scaled time position when a ≤30min appointment is hovered
+  // This accounts for the time ruler scaling FROM the appointment's END time onwards
+  const timeToPositionScaled = (timeStr: string) => {
+    const basePosition = timeToPosition(timeStr);
+    
+    if (!hoveredAppointmentId) {
+      return basePosition;
+    }
+    
+    const hoveredApt = filteredAppointments.find(a => a.id === hoveredAppointmentId);
+    if (!hoveredApt || !isSameDay(hoveredApt.date, selectedDate)) {
+      return basePosition;
+    }
+    
+    const timeToMinutes = (timeStr: string) => {
+      const [time, period] = timeStr.split(' ');
+      const [hours, minutes] = time.split(':').map(Number);
+      let hour = hours;
+      if (period === 'PM' && hour !== 12) hour += 12;
+      if (period === 'AM' && hour === 12) hour = 0;
+      return hour * 60 + (minutes || 0);
+    };
+    
+    const hoveredAptStartMinutes = timeToMinutes(hoveredApt.startTime);
+    const hoveredAptEndMinutes = timeToMinutes(hoveredApt.endTime);
+    const hoveredAptDuration = hoveredAptEndMinutes - hoveredAptStartMinutes;
+    
+    // Only scale if appointment is 30 minutes or less
+    if (hoveredAptDuration > 30) {
+      return basePosition;
+    }
+    
+    const hoveredAptEndPos = timeToPosition(hoveredApt.endTime);
+    const hoveredAptStartPos = timeToPosition(hoveredApt.startTime);
+    const hoveredAptHeight = hoveredAptEndPos - hoveredAptStartPos;
+    const targetExpandedHeight = 140;
+    const expansionAmount = targetExpandedHeight - hoveredAptHeight;
+    
+    // The time ruler scales FROM the appointment's END time
+    // So times before or at the appointment's end stay the same
+    if (basePosition <= hoveredAptEndPos) {
+      return basePosition;
+    }
+    
+    // Times after the appointment's end are pushed down by the expansion amount
+    return basePosition + expansionAmount;
+  };

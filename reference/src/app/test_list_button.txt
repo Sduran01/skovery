@@ -1,0 +1,12 @@
+              {/* List View Button */}
+              {!showCreateAppointment && !showAddOpenBlock && !showAddClosedBlock && (
+                <button
+                  onClick={() => setShowAppointmentList(!showAppointmentList)}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-lg transition-all duration-200 text-sm font-medium h-[34px] ${\n                    isDarkMode ? 'bg-[#232938] hover:bg-[#2d3545] text-[#e8eaed]' : 'bg-gray-100 hover:bg-gray-200 text-gray-900'\n                  }`}
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>List</span>
+                </button>
+              )}
+
+              {/* Add Appointment Button */}

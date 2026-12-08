@@ -1,0 +1,10 @@
+{
+  "description": "Easily discover and book trusted local service providers across various categories, ensuring seamless appointments and verified talent at your fingertips.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,9 @@
+                        setSelectedTimeSlot(`${displayHour}:${displayMinutes.toString().padStart(2, '0')} ${displayPeriod}`);
+                        setShowTimeSlotAction(true);
+                      }}
+                    >
+                      <div className="flex items-start justify-end pr-3 pt-2">
+                        <span className="text-xs text-gray-600 font-medium">{time}</span>
+                      </div>
+                      {/* 10-minute interval markers - scale only from appointment start time */}
+                      {(() => {

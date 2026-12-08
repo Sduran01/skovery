@@ -1,0 +1,9 @@
+The issue is that time ruler markers calculate positions locally within each slot,
+but appointments use the global timeToPositionScaled function.
+
+Solution: Make markers use timeToPositionScaled directly by:
+1. Converting minutesIntoHour to a full time string
+2. Calling timeToPositionScaled with that time string  
+3. Subtracting the slot's top position to get the relative position
+
+This ensures markers and appointments use the exact same scaling logic.
